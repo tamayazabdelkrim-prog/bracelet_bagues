@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tamayaz Bijoux | طقم سوار وخاتم Plaqué Or Garanti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #c9972c;
+      --gold-light: #f3d78a;
+      --burgundy: #7a0f20;
+      --burgundy-dark: #4f0813;
+      --bg: #fdfaf5;
+      --text: #221c1d;
+      --muted: #665a5c;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding-bottom: 85px;
+    }
+
+    /* الشريط العلوي */
+    .top-bar {
+      background: linear-gradient(90deg, var(--burgundy-dark), var(--burgundy));
+      color: var(--gold-light);
+      text-align: center;
+      padding: 10px 15px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    /* الرأس */
+    header {
+      text-align: center;
+      padding: 22px 16px 10px;
+    }
+
+    .brand-name {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--burgundy);
+    }
+
+    .guarantee-badge {
+      display: inline-block;
+      margin-top: 6px;
+      background: linear-gradient(135deg, #d4a437, #b5821c);
+      color: var(--white);
+      padding: 4px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(201, 151, 44, 0.3);
+    }
+
+    /* الحاوية الرئيسية */
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 12px 16px 30px;
+    }
+
+    /* بطاقة المنتج */
+    .product-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(122, 15, 32, 0.08);
+      border: 1px solid rgba(201, 151, 44, 0.3);
+    }
+
+    .image-wrapper {
+      position: relative;
+      background: #f7f1e6;
+    }
+
+    .image-wrapper img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .price-tag {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      background: rgba(79, 8, 19, 0.92);
+      color: var(--gold-light);
+      padding: 8px 18px;
+      border-radius: 14px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      border: 1px solid var(--gold);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .product-info {
+      padding: 22px 20px;
+      text-align: center;
+    }
+
+    .product-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--burgundy-dark);
+      margin-bottom: 6px;
+    }
+
+    .product-subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    /* زر الطلب */
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+      color: var(--gold-light);
+      text-decoration: none;
+      padding: 15px 20px;
+      border-radius: 14px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      border: 2px solid var(--gold);
+      box-shadow: 0 6px 18px rgba(122, 15, 32, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(122, 15, 32, 0.35);
+    }
+
+    /* قسم المميزات */
+    .section-box {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 22px 20px;
+      margin-top: 18px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(201, 151, 44, 0.22);
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--burgundy);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .features-list {
+      list-style: none;
+    }
+
+    .features-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px dashed #eee2cd;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .features-list li:last-child {
+      border-bottom: none;
+    }
+
+    .check-icon {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    /* شارات الثقة */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .trust-item {
+      background: var(--white);
+      border: 1px solid rgba(201, 151, 44, 0.25);
+      border-radius: 14px;
+      padding: 14px 8px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--burgundy-dark);
+    }
+
+    .trust-item span {
+      display: block;
+      font-size: 1.4rem;
+      margin-bottom: 4px;
+    }
+
+    /* التذييل */
+    footer {
+      text-align: center;
+      margin-top: 26px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* شريط الطلب الثابت أسفل الشاشة */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      padding: 12px 16px;
+      border-top: 1px solid rgba(201, 151, 44, 0.35);
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+      z-index: 100;
+    }
+
+    .sticky-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sticky-price {
+      font-weight: 800;
+      color: var(--burgundy);
+      font-size: 1.1rem;
+      white-space: nowrap;
+    }
+
+    .sticky-price small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .sticky-bar .cta-btn {
+      padding: 11px 16px;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    ✨ طقم فاخر في علبة أنيقة | التوصيل متوفر لجميع الولايات ✨
+  </div>
+
+  <header>
+    <div class="brand-name">Tamayaz Bijoux & Accessoires</div>
+    <div class="guarantee-badge">PLAQUÉ OR GARANTI 💛</div>
+  </header>
+
+  <main class="container">
+    <div class="product-card">
+      <div class="image-wrapper">
+        <!-- تأكد من تسمية صورة المنتج في GitHub بـ product.jpg -->
+        <img src="product.jpg" alt="طقم سوار وخاتم Plaqué Or Garanti" />
+        <div class="price-tag">1500 دج</div>
+      </div>
+
+      <div class="product-info">
+        <h1 class="product-title">طقم Bracelet + Bagues</h1>
+        <p class="product-subtitle">سوار فاخر مع خاتم مطابق — موديلات عصرية مختارة بعناية</p>
+        <a href="https://t.me/TamayazBoutiqueBot" target="_blank" class="cta-btn">
+          🛍️ اطلب الآن عبر تيليغرام
+        </a>
+      </div>
+    </div>
+
+    <section class="section-box">
+      <h2 class="section-title">✨ مميزات المنتج</h2>
+      <ul class="features-list">
+        <li><span class="check-icon">✦</span> لون ذهبي أنيق وفاخر.</li>
+        <li><span class="check-icon">✦</span> تصاميم مزخرفة بأحجار ملونة.</li>
+        <li><span class="check-icon">✦</span> تشطيب دقيق وتفاصيل راقية.</li>
+        <li><span class="check-icon">✦</span> موديلات متنوعة تناسب جميع الأذواق.</li>
+        <li><span class="check-icon">✦</span> مناسبة للمناسبات والإطلالات اليومية.</li>
+      </ul>
+    </section>
+
+    <div class="trust-grid">
+      <div class="trust-item">
+        <span>💛</span>
+        Plaqué Or مضمون
+      </div>
+      <div class="trust-item">
+        <span>🎁</span>
+        علبة فاخرة للإهداء
+      </div>
+      <div class="trust-item">
+        <span>⚡</span>
+        طلب سريع ومباشر
+      </div>
+    </div>
+
+    <footer>
+      © 2026 Tamayaz Bijoux & Accessoires — جميع الحقوق محفوظة
+    </footer>
+  </main>
+
+  <!-- زر عائم للطلب السريع -->
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="sticky-price">
+        1500 دج
+        <small>سوار + خاتم</small>
+      </div>
+      <a href="https://t.me/TamayazBoutiqueBot" target="_blank" class="cta-btn">
+        اطلب الآن 🛒
+      </a>
+    </div>
+  </div>
+
+</body>
+</html>
